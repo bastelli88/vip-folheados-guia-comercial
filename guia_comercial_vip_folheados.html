@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Manual Comercial · Vip Folheados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12242A;
+    --bg:#F2F7F7;
+    --card:#FFFFFF;
+    --wine:#003943;
+    --wine-deep:#00262E;
+    --gold:#B8863B;
+    --sage:#2F6B63;
+    --mauve:#5C7A7E;
+    --line:#DCE6E6;
+    --wine-tint:#E1EBEC;
+    --gold-tint:#FBF1DF;
+    --sage-tint:#E4EFEC;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; margin:0; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--wine);
+  }
+  a{color:inherit;}
+
+  /* ---- scale signature motif ---- */
+  .size-scale{
+    display:flex;
+    gap:0;
+    font-family:'Space Mono',monospace;
+    font-size:.7rem;
+    letter-spacing:.06em;
+    flex-wrap:wrap;
+  }
+  .size-scale span{
+    padding:.3rem .65rem;
+    border:1px solid var(--line);
+    border-right:none;
+    color:var(--mauve);
+    background:var(--card);
+  }
+  .size-scale span:last-child{border-right:1px solid var(--line);}
+  .size-scale span.active{
+    background:var(--wine);
+    color:#fff;
+    border-color:var(--wine);
+    font-weight:700;
+  }
+
+  /* ---- header / hero ---- */
+  header.hero{
+    background:linear-gradient(180deg, var(--wine-deep) 0%, var(--wine) 62%, var(--wine) 100%);
+    color:#fff;
+    padding:4.5rem 1.5rem 3.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    right:-8%;
+    top:-20%;
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(184,134,59,.35) 0%, rgba(184,134,59,0) 70%);
+  }
+  .hero-inner{max-width:980px; margin:0 auto; position:relative; z-index:2;}
+  .hero .eyebrow{color:var(--gold);}
+  header.hero h1{font-size:clamp(2.6rem,6vw,4.2rem); font-weight:700; margin:.4rem 0 .6rem;}
+  header.hero p.sub{
+    font-size:1.15rem;
+    max-width:640px;
+    color:#DCEAEA;
+    margin:0 0 2rem;
+    font-weight:400;
+  }
+  .hero .size-scale span{background:rgba(255,255,255,.06); color:#DCEAEA; border-color:rgba(255,255,255,.25);}
+  .hero .size-scale span.active{background:var(--gold); color:var(--wine-deep); border-color:var(--gold);}
+
+  .meta-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:rgba(255,255,255,.18);
+    margin-top:2.4rem;
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .meta-grid div{background:rgba(255,255,255,.05); padding:1rem 1.2rem;}
+  .meta-grid .label{font-family:'Space Mono',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); display:block; margin-bottom:.3rem;}
+  .meta-grid .value{font-size:.95rem; font-weight:600;}
+
+  /* ---- nav ---- */
+  nav.tabs{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(242,247,247,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:0 1.5rem;
+  }
+  nav.tabs .wrap{
+    max-width:980px;
+    margin:0 auto;
+    display:flex;
+    gap:.4rem;
+    overflow-x:auto;
+    padding:.7rem 0;
+    scrollbar-width:none;
+  }
+  nav.tabs .wrap::-webkit-scrollbar{display:none;}
+  nav.tabs a{
+    white-space:nowrap;
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    text-decoration:none;
+    color:var(--mauve);
+    padding:.5rem .8rem;
+    border-radius:20px;
+    border:1px solid transparent;
+    transition:all .15s ease;
+  }
+  nav.tabs a:hover{color:var(--wine); border-color:var(--line); background:var(--wine-tint);}
+
+  /* ---- layout ---- */
+  main{max-width:980px; margin:0 auto; padding:0 1.5rem;}
+  section.block{padding:4rem 0; border-bottom:1px solid var(--line);}
+  section.block:last-of-type{border-bottom:none;}
+  .sec-head{display:flex; align-items:baseline; gap:1rem; margin-bottom:.4rem;}
+  .sec-num{
+    font-family:'Fraunces',serif;
+    font-size:1.4rem;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.1rem); color:var(--wine-deep);}
+  .sec-kicker{color:var(--mauve); font-size:.98rem; margin:0 0 2.2rem;}
+
+  /* callouts */
+  .callout{
+    background:var(--gold-tint);
+    border:1px solid #ecd6ae;
+    border-radius:12px;
+    padding:1.3rem 1.5rem;
+    margin:1.6rem 0;
+  }
+  .callout .tag{font-family:'Space Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); display:block; margin-bottom:.4rem;}
+  .callout strong{color:var(--wine-deep);}
+  .callout.sage{background:var(--sage-tint); border-color:#c9ddd4;}
+  .callout.sage .tag{color:var(--sage);}
+
+  /* persona cards */
+  .persona-main{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:2rem;
+    margin-bottom:1.8rem;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .persona-main .badge{
+    display:inline-block;
+    font-family:'Space Mono',monospace;
+    font-size:.68rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    background:var(--wine);
+    color:#fff;
+    padding:.3rem .7rem;
+    border-radius:20px;
+    margin-bottom:.9rem;
+  }
+  .persona-main h3{font-size:1.6rem; color:var(--wine-deep); margin-bottom:.3rem;}
+  .persona-main .desc{color:var(--ink); opacity:.85; margin:.6rem 0 1.4rem; max-width:680px;}
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.2rem;}
+  .stat-row .stat{background:var(--wine-tint); border-radius:10px; padding:.8rem 1rem;}
+  .stat-row .stat .k{font-family:'Space Mono',monospace; font-size:.62rem; text-transform:uppercase; color:var(--wine); letter-spacing:.05em; display:block; margin-bottom:.3rem;}
+  .stat-row .stat .v{font-size:.92rem; font-weight:600;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:.5rem;}
+  .pill{font-size:.82rem; padding:.35rem .7rem; border-radius:20px; border:1px solid var(--line); background:#fff;}
+  .pill.yes{border-color:#c9ddd4; background:var(--sage-tint); color:var(--sage);}
+  .pill.no{border-color:#eccbd1; background:#faeaee; color:#a13350;}
+
+  .variant-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:1.6rem;}
+  .variant{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.4rem;
+    display:flex;
+    flex-direction:column;
+    gap:.6rem;
+  }
+  .variant.principal{border:1.5px solid var(--gold); background:linear-gradient(180deg,#fff, var(--gold-tint));}
+  .variant .flag{font-family:'Space Mono',monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mauve);}
+  .variant .flag.star{color:var(--gold);}
+  .variant h4{font-family:'Fraunces',serif; font-size:1.15rem; color:var(--wine-deep);}
+  .variant .meta{font-size:.8rem; color:var(--mauve); margin-top:-.4rem;}
+  .variant p{font-size:.88rem; margin:0; color:var(--ink); opacity:.85;}
+  .variant .kv{font-size:.82rem; margin-top:.3rem;}
+  .variant .kv b{color:var(--wine);}
+  .variant .tags{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem;}
+  .variant .tags span{font-size:.72rem; padding:.2rem .5rem; border-radius:10px; background:var(--wine-tint); color:var(--wine-deep);}
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem;}
+  .list-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.5rem;}
+  .list-card h4{font-family:'Fraunces',serif; font-size:1.05rem; margin-bottom:.9rem;}
+  .list-card.yes h4{color:var(--sage);}
+  .list-card.no h4{color:#a13350;}
+  .list-card ul{margin:0; padding:0; list-style:none;}
+  .list-card li{font-size:.88rem; padding:.5rem 0; border-bottom:1px dashed var(--line); display:flex; gap:.6rem;}
+  .list-card li:last-child{border-bottom:none;}
+  .list-card.yes li::before{content:"✓"; color:var(--sage); font-weight:700;}
+  .list-card.no li::before{content:"×"; color:#a13350; font-weight:700;}
+
+  /* tone cards sec2 */
+  .tone-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;}
+  .tone-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.3rem;}
+  .tone-card .ic{font-size:1.3rem;}
+  .tone-card h4{font-family:'Fraunces',serif; font-size:1.05rem; margin:.4rem 0 .4rem; color:var(--wine-deep);}
+  .tone-card p{font-size:.87rem; margin:0; opacity:.85;}
+
+  /* roteiro steps */
+  .steps{display:flex; flex-direction:column;}
+  .step{display:flex; gap:1.2rem; padding:1.2rem 0;}
+  .step .num{
+    flex:0 0 auto;
+    width:2.6rem; height:2.6rem;
+    border-radius:50%;
+    background:var(--wine);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600;
+  }
+  .step-content h4{font-family:'Fraunces',serif; font-size:1.05rem; color:var(--wine-deep); margin-bottom:.3rem;}
+  .step-content p{margin:0; font-size:.9rem; opacity:.85;}
+  .step-connector{width:2px; height:1rem; background:var(--line); margin-left:1.3rem;}
+
+  /* numbered message lists (sec 5-9) */
+  .msg-list{display:flex; flex-direction:column; gap:1rem; margin-top:1.6rem;}
+  .msg{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.2rem 1.4rem;
+    display:grid;
+    grid-template-columns:2.4rem 1fr;
+    gap:1rem;
+  }
+  .msg .idx{
+    font-family:'Fraunces',serif;
+    font-size:1.3rem;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .msg h4{font-family:'Fraunces',serif; font-size:1rem; color:var(--wine-deep); margin:0 0 .4rem;}
+  .msg .txt{font-size:.9rem; font-style:italic; color:var(--ink); opacity:.85; border-left:3px solid var(--wine-tint); padding-left:.8rem;}
+
+  /* qualification */
+  .qual-grid{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.8rem;}
+  .qual{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.1rem 1.3rem;}
+  .qual .label{font-family:'Space Mono',monospace; font-size:.68rem; text-transform:uppercase; color:var(--wine); letter-spacing:.06em; display:block; margin-bottom:.4rem;}
+  .qual .q{font-style:italic; font-size:.92rem;}
+
+  /* objections */
+  .obj-list{display:flex; flex-direction:column; gap:1rem; margin-top:1.8rem;}
+  .obj{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.3rem 1.5rem;}
+  .obj .q{font-weight:700; color:var(--wine-deep); font-size:.98rem; margin-bottom:.6rem;}
+  .obj .a{font-size:.88rem; opacity:.85;}
+  .obj .a b{color:var(--sage);}
+
+  /* funil */
+  .funnel{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.8rem;}
+  .stage{border-radius:14px; padding:1.2rem 1.3rem; border:1px solid var(--line); background:var(--card);}
+  .stage .dot{font-size:1rem; margin-bottom:.4rem; display:block;}
+  .stage h4{font-family:'Fraunces',serif; font-size:1rem; margin-bottom:.4rem; color:var(--wine-deep);}
+  .stage p{font-size:.83rem; margin:0; opacity:.8;}
+
+  /* ---- welcome / 15 principles ---- */
+  section.welcome{
+    background:var(--wine-tint);
+    padding:4.5rem 1.5rem 3.5rem;
+    border-bottom:1px solid var(--line);
+  }
+  .welcome-inner{max-width:980px; margin:0 auto;}
+  .welcome-inner .eyebrow{color:var(--wine);}
+  .welcome-inner h2{font-size:clamp(1.9rem,4.2vw,2.6rem); color:var(--wine-deep); margin:.5rem 0 1.4rem; max-width:720px;}
+  .welcome-lede{font-size:1.05rem; max-width:700px; opacity:.9; margin:0 0 1rem;}
+  .welcome-lede.big{font-size:1.15rem; font-weight:600; color:var(--wine-deep);}
+  .principles-title{
+    font-family:'Fraunces',serif;
+    font-size:1.5rem;
+    color:var(--wine-deep);
+    margin:2.6rem 0 1.6rem;
+  }
+  .principle-grid{display:flex; flex-direction:column; gap:1rem;}
+  .principle{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.4rem 1.6rem;
+    display:grid;
+    grid-template-columns:2.6rem 1fr;
+    gap:1.2rem;
+  }
+  .principle .num{
+    width:2.6rem; height:2.6rem;
+    border-radius:50%;
+    background:var(--wine);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600;
+    flex:0 0 auto;
+  }
+  .principle h4{font-family:'Fraunces',serif; font-size:1.1rem; color:var(--wine-deep); margin:0 0 .3rem;}
+  .principle .old{font-size:.78rem; font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:.04em; color:var(--mauve); margin-bottom:.5rem; display:block;}
+  .principle p{font-size:.9rem; margin:0 0 .6rem; opacity:.88;}
+  .compare{display:flex; flex-direction:column; gap:.5rem; margin-top:.6rem;}
+  .compare .mal, .compare .bom{
+    font-size:.85rem;
+    font-style:italic;
+    padding:.6rem .9rem;
+    border-radius:8px;
+    border-left:3px solid;
+  }
+  .compare .mal{background:#faeaee; border-color:#c85073; color:#7a2038;}
+  .compare .bom{background:var(--sage-tint); border-color:var(--sage); color:#204039;}
+  .compare .tag-inline{font-family:'Space Mono',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:.05em; font-style:normal; display:block; margin-bottom:.2rem; opacity:.8;}
+  .welcome-closing{
+    background:var(--wine-deep);
+    color:#fff;
+    border-radius:16px;
+    padding:2.2rem 2rem;
+    margin-top:2.6rem;
+    text-align:center;
+  }
+  .welcome-closing .big-q{font-family:'Fraunces',serif; font-size:1.4rem; margin-bottom:1rem; color:var(--gold);}
+  .welcome-closing p{font-size:.95rem; opacity:.92; max-width:640px; margin:0 auto .6rem;}
+  .welcome-closing .signoff{margin-top:1.2rem; font-weight:700; color:var(--gold);}
+
+  footer{
+    background:var(--wine-deep);
+    color:#DCEAEA;
+    padding:2.5rem 1.5rem;
+    text-align:center;
+    font-size:.85rem;
+  }
+  footer .brand{font-family:'Fraunces',serif; font-size:1.1rem; color:#fff; margin-bottom:.3rem;}
+  footer a{color:var(--gold); text-decoration:none;}
+
+  @media (max-width:820px){
+    .meta-grid{grid-template-columns:repeat(2,1fr);}
+    .variant-grid{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr;}
+    .tone-grid{grid-template-columns:1fr;}
+    .qual-grid{grid-template-columns:1fr;}
+    .funnel{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Manual Comercial · Uso Diário</span>
+    <h1>Vip Folheados</h1>
+    <p class="sub">Manual de atendimento, abordagem e conversão de leads pelo WhatsApp e Chat Guru</p>
+    <div class="size-scale" aria-hidden="true">
+      <span>INICIANTE</span><span>REVENDEDOR</span><span>LOJISTA</span><span class="active">ATACADO</span>
+    </div>
+    <div class="meta-grid">
+      <div><span class="label">Segmento</span><span class="value">Semijoias e Folheados · Atacado e Varejo</span></div>
+      <div><span class="label">Canal Principal</span><span class="value">WhatsApp & Chat Guru</span></div>
+      <div><span class="label">Público</span><span class="value">De quem está começando ao alto atacado, em todo o Brasil</span></div>
+      <div><span class="label">Atualização</span><span class="value">Agosto 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="welcome" id="s0">
+  <div class="welcome-inner">
+    <span class="eyebrow">Boas-vindas · Manifesto do Consultor Vip</span>
+    <h2>O WhatsApp é a Nova Vitrine da Vip Folheados</h2>
+    <p class="welcome-lede big">Olá! Seja muito bem-vinda (ou bem-vindo) à nossa equipe!</p>
+    <p class="welcome-lede">Você foi escolhida para uma função vital. Mais do que responder mensagens, você é um <strong>Consultor Comercial Vip</strong>. O WhatsApp e o Chat Guru não são apenas ferramentas de atendimento, para nós eles são a porta de entrada de quem está começando um negócio de revenda e também de quem já compra em alto volume.</p>
+    <p class="welcome-lede">As clientes que chegam até você, na maioria das vezes, vêm de um anúncio ou de um clique no nosso site. A empresa investiu para trazê-las até aqui. Sua missão é fazer com que cada contato sinta segurança para dar o primeiro passo, seja o primeiro pedido de R$ 600 ou uma compra de alto atacado.</p>
+    <p class="welcome-lede">Esqueça a rotina. Cada conversa é única. Uma cliente está começando do zero e tem medo de investir errado, outra já revende há anos e quer saber quais peças estão girando mais rápido. Sua paciência e sua clareza são suas melhores ferramentas de venda.</p>
+    <p class="welcome-lede">Este guia traz 15 princípios essenciais, adaptados do atendimento clássico de loja para a velocidade do digital, para garantir que você transmita toda a confiança que a Vip construiu em 16 anos de e-commerce e 45 anos de indústria. Vamos juntos buscar a performance?</p>
+
+    <h3 class="principles-title">Os 15 Princípios do Consultor Comercial Vip</h3>
+    <div class="principle-grid">
+
+      <div class="principle">
+        <div class="num">1</div>
+        <div>
+          <span class="old">Do atendimento clássico: seja consciente e cortês, evite pressa em julgar o cliente.</span>
+          <h4>Trate Toda Cliente com o Mesmo Cuidado</h4>
+          <p>No digital, a gente não sabe se está falando com quem vai comprar R$ 600 pela primeira vez ou com uma revendedora de alto atacado. Atenda as duas com o mesmo nível de atenção. O tratamento padrão é "você", direto e caloroso, mas sempre respeitoso. Lembre: toda revendedora de sucesso começou com o primeiro pedido.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">2</div>
+        <div>
+          <span class="old">Do atendimento clássico: cumprimente com um sorriso, use o nome.</span>
+          <h4>Dê as Boas-Vindas com Energia</h4>
+          <p>Seu sorriso no WhatsApp são os emojis certos e o uso do nome da cliente logo na primeira mensagem.</p>
+          <div class="compare">
+            <div class="mal"><span class="tag-inline">Mal</span>"Olá, tudo bem? Em que posso ajudar?"</div>
+            <div class="bom"><span class="tag-inline">Excelente</span>"Olá, [Nome]! Que alegria receber seu contato aqui na Vip Folheados! ✨ Vi que você chegou até nós pelo site. Posso te ajudar a montar seu primeiro pedido ou você já sabe o que está procurando?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">3</div>
+        <div>
+          <span class="old">Do atendimento clássico: nunca deixe esperando, um minuto vira eternidade.</span>
+          <h4>Atenda Rápido (Tempo é Dinheiro no Tráfego)</h4>
+          <p>Isso é crítico. A gente percebe que muitos clientes somem dizendo que "estão pesquisando" logo depois de receber o link do site. Um lead que não é atendido em poucos minutos esfria e vai pesquisar em outro fornecedor. Se estiver ocupada, avise que já vai responder, mas evite ao máximo deixar o cliente sem retorno.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">4</div>
+        <div>
+          <span class="old">Do atendimento clássico: cumprimente a todos, mesmo fora do seu setor.</span>
+          <h4>Vá Além do Pedido</h4>
+          <p>Se a cliente perguntar de uma peça que está em falta, não diga apenas "não temos".</p>
+          <div class="compare">
+            <div class="bom"><span class="tag-inline">Excelente</span>"Ah, essa peça realmente é um sucesso e o estoque virou rápido! Mas separei essas outras opções da mesma linha que também têm saído muito bem. Quer ver?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">5</div>
+        <div>
+          <span class="old">Do atendimento clássico: trate como alguém importante, não fale além do necessário.</span>
+          <h4>Faça as Perguntas Certas Antes de Indicar Produto</h4>
+          <p>Pergunte sobre o público dela antes de empurrar peças: "Você está começando agora ou já revende?" / "Qual o perfil do seu público, mais jovem ou mais clássico?" Use essas respostas para sugerir o kit certo e as peças campeãs certas.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">6</div>
+        <div>
+          <span class="old">Do atendimento clássico: cuidado para não passar a impressão de descaso.</span>
+          <h4>Seja Rápida, mas com Cuidado</h4>
+          <p>Envie fotos e vídeos reais com agilidade, mas sem perder a qualidade da explicação. Cuidado para não parecer que você quer só empurrar o pedido e passar pro próximo lead. A rapidez deve estar na eficiência do atendimento, não na pressa de encerrar a conversa.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">7</div>
+        <div>
+          <span class="old">Do atendimento clássico: deixe o consumidor à vontade, "em que posso servi-lo?".</span>
+          <h4>Mostre Como Comprar e Crie Confiança</h4>
+          <p>Muita gente não sabe navegar no site ou no app na primeira vez. Em vez de só mandar o link, mostre como comprar: "Posso te mandar um vídeo rapidinho de como montar seu primeiro pedido no site ou no app?" Seja a pessoa que orienta, não que só envia catálogo.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">8</div>
+        <div>
+          <span class="old">Do atendimento clássico: não use terminologia técnica para não confundir.</span>
+          <h4>Não Fale de Milésimos, Fale de Garantia e Durabilidade</h4>
+          <p>A cliente até pergunta sobre milésimos, mas na prática ela não entende de galvanoplastia, e isso não muda a decisão dela, desde que a peça tenha qualidade. O que importa de verdade é a garantia, o acabamento e a durabilidade. Em vez de explicar o processo técnico, diga: "Nossas peças têm garantia de 1 ano para os folheados e garantia eterna para as peças de prata, porque confiamos na qualidade do nosso banho."</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">9</div>
+        <div>
+          <span class="old">Do atendimento clássico: nunca diga "você tem que", use "por favor, poderia".</span>
+          <h4>Nunca Dê Ordens, Faça Convites</h4>
+          <p>Troque a linguagem de comando por uma linguagem de parceria.</p>
+          <div class="compare">
+            <div class="mal"><span class="tag-inline">Mal</span>"Você tem que mandar o comprovante agora."</div>
+            <div class="bom"><span class="tag-inline">Excelente</span>"Perfeito! Pra eu já separar suas peças e agilizar o envio, você poderia me mandar o comprovante? Assim já coloco seu pedido pra despachar hoje mesmo! 📦"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">10</div>
+        <div>
+          <span class="old">Do atendimento clássico: tente contornar com habilidade, mas peça ajuda se piorar.</span>
+          <h4>Chame o Gestor em Casos Complexos</h4>
+          <p>Se a cliente estiver insegura com um atraso ou um problema de pagamento, tente manter a calma, valide o sentimento dela ("Entendo sua preocupação, [Nome]") e tente resolver. Se perceber que a conversa está tensa demais, diga: "Vou passar seu caso agora mesmo pra nossa equipe resolver com toda prioridade." E encaminhe para o responsável.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">11</div>
+        <div>
+          <span class="old">Do atendimento clássico: evite "não pode", "está errado".</span>
+          <h4>Evite Respostas Negativas Secas</h4>
+          <p>No WhatsApp, o "não" puro e simples é muito seco. Sempre ofereça uma alternativa positiva.</p>
+          <div class="compare">
+            <div class="mal"><span class="tag-inline">Mal</span>"Não temos mais essa argolinha."</div>
+            <div class="bom"><span class="tag-inline">Excelente</span>"Esse modelo específico já esgotou, mas olha essa argolinha cravejada que acabou de chegar, ela está entre as mais vendidas agora!"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">12</div>
+        <div>
+          <span class="old">Do atendimento clássico: a verdade é extremamente importante, assuma falhas.</span>
+          <h4>Fale a Verdade Sobre Prazos e Estoque</h4>
+          <p>Nunca prometa um prazo de envio que não pode cumprir. Se houver algum atraso, avise a cliente antes que ela perceba.</p>
+          <div class="compare">
+            <div class="bom"><span class="tag-inline">Exemplo</span>"Oi [Nome], tivemos um pequeno atraso na expedição e seu pedido vai sair amanhã, em vez de hoje. Peço desculpas! Já deixei sua embalagem com prioridade."</div>
+          </div>
+          <p>A verdade constrói a confiança que sustenta os 16 anos da Vip no e-commerce.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">13</div>
+        <div>
+          <span class="old">Do atendimento clássico: fique atento a reclamações e queixas.</span>
+          <h4>Dê Atenção Total às Reclamações</h4>
+          <p>Uma reclamação no WhatsApp é uma chance de ouro de evitar uma avaliação negativa pública. Trate cada reclamação como prioridade. Escute, peça desculpas quando fizer sentido, resolva o problema o mais rápido possível e faça um acompanhamento depois para garantir que a cliente ficou satisfeita.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">14</div>
+        <div>
+          <span class="old">Do atendimento clássico: cuide da aparência, vestuário e organização.</span>
+          <h4>Cuide da Sua Imagem Digital</h4>
+          <p>Sua "aparência" no WhatsApp é: <strong>sua foto de perfil</strong>, profissional e de preferência com a logo da Vip; <strong>sua escrita</strong>, sem erros graves de português e sem excesso de caixa alta; e <strong>sua organização</strong>, use as etiquetas do WhatsApp Business para marcar os leads, como "Novo Lead", "Em Negociação", "Aguardando Pagamento", "Cliente Fiel".</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="num">15</div>
+        <div>
+          <span class="old">Do atendimento clássico: manutenção diária da limpeza, móveis e objetos.</span>
+          <h4>Mantenha Tudo Pronto para Atender Rápido</h4>
+          <p>Tenha fácil acesso ao catálogo, ao app, às informações de garantia e às condições de pagamento. Um atendimento organizado responde mais rápido e transmite mais confiança, principalmente para quem está comprando pela primeira vez.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="welcome-closing">
+      <p class="big-q">Se você fosse a cliente, compraria da Vip pelo WhatsApp?</p>
+      <p>Lembre-se: você não está apenas vendendo semijoias. Você está vendendo a chance de alguém começar ou fazer crescer o próprio negócio, com o suporte de uma fábrica que já tem 45 anos de indústria e 16 anos de e-commerce.</p>
+      <p>Cada mensagem é uma oportunidade de mostrar pra cliente que ela escolheu o fornecedor certo.</p>
+      <p class="signoff">Ótimas vendas! 💎</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="wrap">
+    <a href="#s0">Boas-vindas</a>
+    <a href="#s1">Persona</a>
+    <a href="#s2">Como Atender</a>
+    <a href="#s3">Do's & Don'ts</a>
+    <a href="#s4">Roteiro</a>
+    <a href="#s5">Abordagens Iniciais</a>
+    <a href="#s6">Gerar Conversa</a>
+    <a href="#s7">Fechar Pedido</a>
+    <a href="#s8">Follow-up</a>
+    <a href="#s9">Ganchos de Anúncio</a>
+    <a href="#s10">Qualificação</a>
+    <a href="#s11">Objeções</a>
+    <a href="#s12">CRM & Funil</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section class="block" id="s1">
+  <div class="sec-head"><span class="sec-num">1</span><h2>Persona Principal & Variações</h2></div>
+  <p class="sec-kicker">Mesma revendedora, momentos diferentes com a marca</p>
+
+  <div class="callout">
+    <span class="tag">🎯 Como usar este mapa de personas</span>
+    A persona da Vip Folheados é sempre <strong>a pessoa que quer construir ou fazer crescer uma renda através da revenda de semijoias</strong>. O que muda entre os perfis é o momento dela com o negócio, se está começando agora, se já revende, ou se compra em alto volume, e isso define o argumento certo, a peça sugerida e o nível de condução necessário no atendimento.
+  </div>
+
+  <div class="persona-main">
+    <span class="badge">⭐ Persona Principal · Foco Máximo</span>
+    <h3>A Revendedora Vip</h3>
+    <p class="desc">Pessoa, geralmente mulher, de 20 a 55 anos, das classes D e E, que busca uma fonte de renda extra ou o próprio negócio através da revenda de semijoias. Chega até a Vip pelo Instagram, pelo Google ou por indicação de outra revendedora. Pode estar começando do zero, com pouco capital, ou já ter uma loja física ou virtual estruturada e comprar em alto volume. Valoriza um fornecedor que seja fabricante de verdade, com garantia clara e suporte real para ajudar ela a escolher as peças certas.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="k">Motivação principal</span><span class="v">Começar ou fazer crescer um negócio de revenda com confiança e baixo risco</span></div>
+      <div class="stat"><span class="k">Maior medo</span><span class="v">Ficar com peças paradas no estoque e investir errado</span></div>
+      <div class="stat"><span class="k">Argumento que converte</span><span class="v">Fábrica própria + garantia + suporte da equipe + entrega rápida</span></div>
+      <div class="stat"><span class="k">Sugestão de abertura</span><span class="v">Peça campeã alinhada ao público dela</span></div>
+    </div>
+    <div class="pill-row">
+      <span class="pill yes">✅ Compra quando confia na garantia e na estrutura da fábrica</span>
+      <span class="pill yes">✅ Valoriza prova social de outras revendedoras</span>
+      <span class="pill no">❌ Trava quando o preço de varejo do site assusta</span>
+      <span class="pill no">❌ Some quando não entende como comprar no site ou no app</span>
+    </div>
+  </div>
+
+  <div class="variant-grid">
+    <div class="variant">
+      <span class="flag">Variação A</span>
+      <h4>A Iniciante</h4>
+      <span class="meta">Primeiro pedido · Ainda não conhece o processo</span>
+      <p>Chegou agora, muitas vezes pelo Instagram ou por indicação. Nunca revendeu semijoias antes e tem medo de investir errado ou ficar com peça parada. Fica confusa com termos técnicos como galvanoplastia e milésimos.</p>
+      <p class="kv"><b>Argumento certo:</b> Confiança + garantia clara + suporte da equipe pra montar o primeiro pedido</p>
+      <p class="kv"><b>Sugestão:</b> Kit inicial com os produtos campeões (linha religiosa, argolinhas cravejadas, correntaria)</p>
+      <div class="tags"><span>⚠️ Precisa de mais condução</span><span>❌ Some fácil se o preço de varejo assustar</span></div>
+    </div>
+    <div class="variant principal">
+      <span class="flag star">Variação B · Principal</span>
+      <h4>A Que Já Revende</h4>
+      <span class="meta">Já compra com a Vip · Conhece a curadoria</span>
+      <p>Já fez pedidos antes, conhece a qualidade da Vip e sabe quais peças giram mais rápido com o público dela. É o perfil mais fácil de converter de novo e de reativar.</p>
+      <p class="kv"><b>Argumento certo:</b> Lançamentos + produtos campeões + giro rápido</p>
+      <p class="kv"><b>Sugestão:</b> Reposição das peças que mais vendem + novidades da semana</p>
+      <div class="tags"><span>✅ Decide mais rápido</span><span>✅ Já confia na estrutura da Vip</span></div>
+    </div>
+    <div class="variant">
+      <span class="flag">Variação C</span>
+      <h4>O Alto Atacado</h4>
+      <span class="meta">Compra em grande volume · Foco em preço e condição</span>
+      <p>Já tem loja física ou virtual estruturada e compra em volume. Está mais atenta à condição de pagamento, ao preço de atacado e à previsibilidade de entrega do que ao processo de escolher peça por peça.</p>
+      <p class="kv"><b>Argumento certo:</b> Preço de atacado competitivo + entrega rápida garantida + relacionamento direto com a fábrica</p>
+      <p class="kv"><b>Sugestão:</b> Condições especiais de pagamento e reposição facilitada</p>
+      <div class="tags"><span>🔵 Exige atendimento mais objetivo</span><span>✅ Alto ticket médio quando bem atendido</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="list-card yes">
+      <h4>✅ Motivos que fazem COMPRAR</h4>
+      <ul>
+        <li>Ver que a Vip é fabricante de verdade, com fábrica, equipe e estrutura</li>
+        <li>Confiar na garantia (1 ano para folheados, garantia eterna para prata)</li>
+        <li>Ver fotos e vídeos reais dos bastidores e da equipe, não só imagens de estúdio</li>
+        <li>Saber que existe suporte da equipe pra ajudar a montar o primeiro pedido</li>
+        <li>Entender que o pedido mínimo é baixo (R$ 600) e pode ser parcelado em 6x sem juros</li>
+        <li>Saber que a entrega é rápida e sai praticamente no mesmo dia</li>
+        <li>Ver prova social de outras revendedoras que já têm sucesso</li>
+      </ul>
+    </div>
+    <div class="list-card no">
+      <h4>❌ Motivos que fazem NÃO comprar</h4>
+      <ul>
+        <li>Ver o preço de varejo no site e achar que está caro demais pro atacado</li>
+        <li>Não entender termos técnicos como milésimos e galvanoplastia</li>
+        <li>Sumir depois de receber o link do site sem ninguém dar continuidade</li>
+        <li>Achar que vai ficar com peça parada e não saber o que vender</li>
+        <li>Não saber navegar no site ou no app pra montar o primeiro pedido</li>
+        <li>Ouvir "não temos kit pronto" como se fosse uma resposta final</li>
+        <li>Não ver informação de garantia ou de fábrica em nenhum lugar</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout sage">
+    <span class="tag">💡 Lembre sempre</span>
+    A revendedora da Vip não compra só uma peça de semijoia. Ela compra a <strong>confiança de que pode montar ou fazer crescer o próprio negócio</strong>, com o suporte de uma fábrica de 45 anos de indústria e 16 anos de e-commerce. Fale sempre nessa linguagem.
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="block" id="s2">
+  <div class="sec-head"><span class="sec-num">2</span><h2>Como Atender no WhatsApp e no Chat Guru</h2></div>
+  <p class="sec-kicker">Tom de voz, postura e ritmo certo para cada momento da revendedora</p>
+
+  <div class="tone-grid">
+    <div class="tone-card"><span class="ic">📱</span><h4>Tom de voz ideal</h4><p>Direto, didático e acolhedor. Fale como alguém que entende do negócio de revenda e quer ajudar a cliente a ter sucesso, nunca como quem só empurra peça. Evite jargão técnico, o público é majoritariamente das classes D e E e valoriza clareza acima de tudo.</p></div>
+    <div class="tone-card"><span class="ic">⏱️</span><h4>Tempo de resposta</h4><p>Responda o mais rápido possível, de preferência em poucos minutos. Um lead que recebeu o link do site e não teve continuidade no atendimento esfria e vai pesquisar em outro fornecedor.</p></div>
+    <div class="tone-card"><span class="ic">🌱</span><h4>Para a Iniciante (Var. A)</h4><p>Tenha paciência, explique o processo de compra passo a passo, mostre vídeos de como usar o site e o app, e reforce a garantia antes mesmo dela perguntar.</p></div>
+    <div class="tone-card"><span class="ic">🎯</span><h4>Para Quem Já Revende (Var. B)</h4><p>Vá direto ao ponto, avise sobre lançamentos e produtos campeões, e valorize o histórico de compra dela com a Vip.</p></div>
+    <div class="tone-card"><span class="ic">🏆</span><h4>Para o Alto Atacado (Var. C)</h4><p>Seja objetiva, fale de condição de pagamento e prazo de entrega, e mostre que existe um atendimento próximo mesmo em pedidos grandes.</p></div>
+    <div class="tone-card"><span class="ic">📍</span><h4>Todo o Brasil</h4><p>Como a venda acontece majoritariamente à distância, capriche em fotos, vídeos e explicações. É isso que substitui o balcão da loja e aproxima a cliente da fábrica.</p></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">🎯 Regra de ouro do atendimento Vip</span>
+    O WhatsApp e o Chat Guru não são um catálogo estático, são um balcão de vendas com uma pessoa de verdade do outro lado. Cada mensagem enviada deve ter um objetivo claro: qualificar, tirar dúvida sobre garantia ou processo, gerar confiança ou fechar o pedido. <strong>Nunca apenas "responder."</strong>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="block" id="s3">
+  <div class="sec-head"><span class="sec-num">3</span><h2>Boas Práticas, o que Fazer e o que Evitar</h2></div>
+  <p class="sec-kicker">Guia rápido de comportamento no atendimento diário</p>
+
+  <div class="two-col">
+    <div class="list-card yes">
+      <h4>✅ FAÇA SEMPRE</h4>
+      <ul>
+        <li>Use o nome da cliente desde a primeira mensagem</li>
+        <li>Reforce sempre garantia, fabricante, app e pedido mínimo</li>
+        <li>Envie fotos e vídeos reais da fábrica, da equipe e dos bastidores</li>
+        <li>Mostre como comprar no site e no app, não só mande o link</li>
+        <li>Sugira o kit personalizado conforme o público e o investimento da cliente</li>
+        <li>Retome o lead que sumiu depois de receber o link do site</li>
+        <li>Use prova social de outras revendedoras</li>
+        <li>Finalize sempre com uma pergunta ou próximo passo claro</li>
+        <li>Registre o lead no CRM logo após o primeiro contato</li>
+        <li>Adapte o argumento ao perfil da cliente (iniciante, já revende, atacado)</li>
+      </ul>
+    </div>
+    <div class="list-card no">
+      <h4>❌ NUNCA FAÇA</h4>
+      <ul>
+        <li>Focar a conversa em milésimos e em termos técnicos de galvanoplastia</li>
+        <li>Mandar só o link do site sem explicar como navegar</li>
+        <li>Dizer apenas "não temos kit pronto" sem oferecer alternativa</li>
+        <li>Deixar o lead sem resposta depois que ele "foi pesquisar"</li>
+        <li>Prometer prazo de envio que não pode cumprir</li>
+        <li>Falar só de preço sem reforçar garantia e qualidade</li>
+        <li>Desistir após o primeiro silêncio do lead</li>
+        <li>Usar só fotos de estúdio no lugar de fotos reais e humanizadas</li>
+        <li>Encerrar a conversa sem deixar um próximo passo combinado</li>
+        <li>Tratar a iniciante e o alto atacado com o mesmo roteiro</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="block" id="s4">
+  <div class="sec-head"><span class="sec-num">4</span><h2>Roteiro de Atendimento</h2></div>
+  <p class="sec-kicker">Passo a passo do primeiro contato até o fechamento</p>
+
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div class="step-content"><h4>Boas-vindas calorosas (resposta rápida)</h4><p>Cumprimente pelo nome, confirme disponibilidade e demonstre entusiasmo. Nada de "oi, posso ajudar?"</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">2</div><div class="step-content"><h4>Qualificação, entenda o momento da cliente</h4><p>Descubra se ela está começando, já revende ou compra em alto volume. <em>(Ver seção 10)</em></p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">3</div><div class="step-content"><h4>Identificar o perfil (A, B ou C)</h4><p>Com base nas respostas, defina o argumento e a peça sugerida certos para ela.</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">4</div><div class="step-content"><h4>Apresentação da Vip Folheados (breve e impactante)</h4><p>Fabricante próprio, 45 anos de indústria, 16 anos de e-commerce, mais de 10 mil produtos e aplicativo próprio. 3-4 linhas, depois mostre.</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">5</div><div class="step-content"><h4>Apresentação visual, fotos e vídeos reais</h4><p>Mostre a fábrica, a equipe e os bastidores. Fotos menos produzidas geram mais confiança do que material de estúdio.</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">6</div><div class="step-content"><h4>Reforçar garantia e processo</h4><p>Explique a garantia de 1 ano para folheados e a garantia eterna para prata, sem entrar em termos técnicos.</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">7</div><div class="step-content"><h4>Sugestão de kit personalizado</h4><p>"Baseado no que você me contou, recomendo montar um kit com essas peças, elas têm saído muito bem com esse público."</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">8</div><div class="step-content"><h4>Apresentar pagamento e envio</h4><p>Pedido mínimo de R$ 600, parcelamento em 6x sem juros, envio rápido e grátis, praticamente no mesmo dia.</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">9</div><div class="step-content"><h4>Fechar o pedido, peça a decisão!</h4><p>"Posso já separar essas peças pra você?" Sempre termine com uma pergunta que avança.</p></div></div>
+    <div class="step-connector"></div>
+    <div class="step"><div class="num">10</div><div class="step-content"><h4>Se não fechar, ativar o follow-up</h4><p>Registre no CRM e programe o retorno. Muitas vendas acontecem no segundo ou no terceiro contato. <em>(Ver seção 8)</em></p></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="block" id="s5">
+  <div class="sec-head"><span class="sec-num">5</span><h2>10 Abordagens Iniciais</h2></div>
+  <p class="sec-kicker">Primeiras mensagens que geram conexão, copie, adapte e use</p>
+  <div class="msg-list">
+    <div class="msg"><span class="idx">1</span><div><h4>A calorosa com contexto</h4><p class="txt">"Oi [nome]! Tudo bem? Vi que você chegou até a Vip Folheados, que bom te ter por aqui! 💎 A gente é fabricante de semijoias, com 45 anos de indústria, e atende do primeiro pedido ao alto atacado. Me conta, você já revende ou está começando agora?"</p></div></div>
+    <div class="msg"><span class="idx">2</span><div><h4>A direta com prova social</h4><p class="txt">"Olá [nome]! Aqui é [seu nome] da Vip Folheados. A gente já ajudou muitas revendedoras a começar o próprio negócio com segurança. Me fala, você já tem alguma experiência com revenda?"</p></div></div>
+    <div class="msg"><span class="idx">3</span><div><h4>A que gera curiosidade</h4><p class="txt">"Oi [nome]! Seja bem-vinda à Vip. Sabe o que nos diferencia de outros fornecedores? A gente é fábrica própria, com garantia de 1 ano nos folheados e garantia eterna na prata. Me conta o que você está buscando que eu já te mostro as opções certas!"</p></div></div>
+    <div class="msg"><span class="idx">4</span><div><h4>A amigável e rápida</h4><p class="txt">"Oi [nome], tudo bem? Aqui é [nome] da Vip Folheados! 💎 Você já conhece a gente ou é seu primeiro contato?"</p></div></div>
+    <div class="msg"><span class="idx">5</span><div><h4>A que valoriza a cliente</h4><p class="txt">"Oi [nome]! Aqui é [nome] da Vip. A gente sabe que começar um negócio de revenda com confiança às vezes é difícil. Me conta, qual seu maior desafio hoje pra começar ou crescer suas vendas?"</p></div></div>
+    <div class="msg"><span class="idx">6</span><div><h4>A que qualifica rápido</h4><p class="txt">"Olá [nome]! Pra te mostrar as peças certas, me conta, você já revende semijoias ou está começando agora? E qual o perfil do seu público?"</p></div></div>
+    <div class="msg"><span class="idx">7</span><div><h4>A que abre com benefício</h4><p class="txt">"Oi [nome]! Na Vip você compra direto da fábrica, com garantia de verdade e pedido mínimo de só R$ 600, parcelado em 6x sem juros. Me conta o que você está procurando!"</p></div></div>
+    <div class="msg"><span class="idx">8</span><div><h4>A que usa a estrutura da fábrica</h4><p class="txt">"Oi [nome]! Aqui é [nome] da Vip Folheados, fábrica com 45 anos de indústria e 16 anos de e-commerce. Atendemos revendedoras de todo o Brasil, do primeiro pedido ao alto atacado. Você já tem experiência com revenda?"</p></div></div>
+    <div class="msg"><span class="idx">9</span><div><h4>A focada em visual (com foto/vídeo)</h4><p class="txt">"Oi [nome]! Seja bem-vinda à Vip. 💎 Olha essas argolinhas cravejadas que chegaram agora [envia foto/vídeo]. Combina com o público que você atende? Me conta mais sobre seu negócio que eu te mostro outras opções assim!"</p></div></div>
+    <div class="msg"><span class="idx">10</span><div><h4>A que trabalha o desejo</h4><p class="txt">"Oi [nome]! Imagina ter um fornecedor que te dá garantia, suporte e entrega rápida pra você nunca ficar com peça parada. É isso que a Vip Folheados oferece. Me conta um pouco do seu negócio!"</p></div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="block" id="s6">
+  <div class="sec-head"><span class="sec-num">6</span><h2>10 Ideias para Gerar Conversa</h2></div>
+  <p class="sec-kicker">Mensagens que fazem a cliente se abrir e avançar no processo</p>
+  <div class="msg-list">
+    <div class="msg"><span class="idx">1</span><div><h4>Perguntar sobre o público dela</h4><p class="txt">"Seu público é mais jovem, mais clássico, ou você ainda está descobrindo isso? Pergunto porque quero te indicar as peças que mais vendem pra esse perfil."</p></div></div>
+    <div class="msg"><span class="idx">2</span><div><h4>Enviar foto/vídeo e pedir opinião</h4><p class="txt">"Olha essa correntaria aqui [foto/vídeo], é uma das mais compradas (singapura, veneziana e cartier). O que você achou? Combina com seu público?"</p></div></div>
+    <div class="msg"><span class="idx">3</span><div><h4>Falar sobre produto campeão</h4><p class="txt">"Você sabia que nossa linha religiosa é unanimidade entre as revendedoras? O acabamento é impecável por ser estamparia. Posso te mostrar os pingentes mais vendidos?"</p></div></div>
+    <div class="msg"><span class="idx">4</span><div><h4>Contar uma história de outra revendedora</h4><p class="txt">"Uma cliente aqui, que também estava começando, montou o primeiro pedido com nossas argolinhas cravejadas e já fez o segundo pedido em duas semanas. Quer ver o que ela escolheu?"</p></div></div>
+    <div class="msg"><span class="idx">5</span><div><h4>Fazer uma pergunta sobre o medo dela</h4><p class="txt">"Você já teve medo de investir e ficar com peça parada? Isso é bem comum no início, por isso a gente ajuda a montar um kit com as peças que mais giram."</p></div></div>
+    <div class="msg"><span class="idx">6</span><div><h4>Mostrar o diferencial de ser fabricante</h4><p class="txt">"Você sabia que a Vip é fábrica própria? Isso significa preço melhor e garantia de verdade. Quer ver como funciona a nossa produção?"</p></div></div>
+    <div class="msg"><span class="idx">7</span><div><h4>Perguntar sobre investimento</h4><p class="txt">"Você já tem uma ideia de quanto quer investir no primeiro pedido? Assim já monto um kit que faz sentido pro seu orçamento."</p></div></div>
+    <div class="msg"><span class="idx">8</span><div><h4>Falar sobre o app</h4><p class="txt">"Você sabia que temos um aplicativo próprio pra facilitar suas compras? Fica tudo organizado, é bem mais prático que ficar só pelo WhatsApp. Posso te mostrar como funciona?"</p></div></div>
+    <div class="msg"><span class="idx">9</span><div><h4>Enviar vídeo dos bastidores</h4><p class="txt">"Olha esse vídeo da nossa fábrica [envia], dá pra ver de perto a qualidade do nosso processo. O que achou?"</p></div></div>
+    <div class="msg"><span class="idx">10</span><div><h4>Criar leveza com curiosidade</h4><p class="txt">"Posso te fazer uma pergunta rápida? Quando você pensa no seu negócio ideal de revenda, o que ele teria? Quero entender pra te mostrar as peças certas."</p></div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="block" id="s7">
+  <div class="sec-head"><span class="sec-num">7</span><h2>10 Ideias para Levar ao Fechamento</h2></div>
+  <p class="sec-kicker">Abordagens que conduzem a cliente a tomar a decisão de compra</p>
+  <div class="msg-list">
+    <div class="msg"><span class="idx">1</span><div><h4>A sugestão personalizada</h4><p class="txt">"Baseado no que você me contou, recomendo montar seu kit com essas peças, elas têm o giro mais rápido pro seu público. Posso já separar pra você?"</p></div></div>
+    <div class="msg"><span class="idx">2</span><div><h4>Mostrar o valor na prática</h4><p class="txt">"Com pedido mínimo de R$ 600 parcelado em 6x sem juros, seu investimento inicial fica bem tranquilo. Vamos fechar?"</p></div></div>
+    <div class="msg"><span class="idx">3</span><div><h4>Reduzir o medo de peça parada</h4><p class="txt">"Entendo que o medo de investir errado é real. Por isso a gente te ajuda a escolher as peças campeãs e você tem nosso suporte durante todo o processo. Você não está sozinha nessa."</p></div></div>
+    <div class="msg"><span class="idx">4</span><div><h4>Facilitar o próximo passo</h4><p class="txt">"Pra fechar é simples, eu já separo essas peças, você escolhe a forma de pagamento e eu te passo o prazo de envio. Posso fazer isso agora?"</p></div></div>
+    <div class="msg"><span class="idx">5</span><div><h4>Reforçar a garantia</h4><p class="txt">"Lembra que toda peça folheada tem garantia de 1 ano e as de prata têm garantia eterna? Você compra tranquila."</p></div></div>
+    <div class="msg"><span class="idx">6</span><div><h4>Perguntar o que falta</h4><p class="txt">"O que você precisaria ver ou saber pra se sentir segura em fechar hoje? Pode perguntar à vontade!"</p></div></div>
+    <div class="msg"><span class="idx">7</span><div><h4>Urgência real</h4><p class="txt">"Essas argolinhas cravejadas são lançamento e estão saindo muito rápido. Se quiser garantir no seu pedido, recomendo fechar hoje."</p></div></div>
+    <div class="msg"><span class="idx">8</span><div><h4>Fechar com data</h4><p class="txt">"Se você fechar até hoje, já consigo despachar até amanhã, nosso envio é rápido e grátis. Consigo deixar tudo pronto?"</p></div></div>
+    <div class="msg"><span class="idx">9</span><div><h4>Validar a decisão</h4><p class="txt">"Esse kit tem tudo a ver com o público que você me contou que atende. Vai vender muito bem. Vamos fechar?"</p></div></div>
+    <div class="msg"><span class="idx">10</span><div><h4>O fechamento direto</h4><p class="txt">"Posso fechar seu pedido agora? Me confirma as peças e a forma de pagamento que eu já separo pra você."</p></div></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="block" id="s8">
+  <div class="sec-head"><span class="sec-num">8</span><h2>10 Ideias de Follow-up que Fazem Responder</h2></div>
+  <p class="sec-kicker">Para leads que sumiram, mensagens que reativam sem pressionar</p>
+
+  <div class="callout">
+    <span class="tag">⏰ Cadência de follow-up recomendada</span>
+    <strong>24h</strong> após o silêncio → <strong>3 dias</strong> → <strong>7 dias</strong> → <strong>15 dias</strong> (último). Nunca desista antes do 3º contato, boa parte das vendas acontece depois do 2º toque, principalmente quando o lead "some" logo após receber o link do site.
+  </div>
+
+  <div class="msg-list">
+    <div class="msg"><span class="idx">1</span><div><h4>O leve e humano (24h)</h4><p class="txt">"Oi [nome]! Tudo bem? Passando pra ver se ficou alguma dúvida sobre as peças que te mostrei ou sobre como comprar no site. Estou por aqui! 😊"</p></div></div>
+    <div class="msg"><span class="idx">2</span><div><h4>O que entrega valor novo (24h a 3 dias)</h4><p class="txt">"Oi [nome]! Chegou um lançamento que combina muito com o que você procurava. Olha só [foto]. O que acha?"</p></div></div>
+    <div class="msg"><span class="idx">3</span><div><h4>O da prova social (3 dias)</h4><p class="txt">"Oi [nome]! Uma revendedora com um público parecido com o seu acabou de montar o kit inicial e já fez o segundo pedido. Quis te contar porque acho que faz sentido pra você também."</p></div></div>
+    <div class="msg"><span class="idx">4</span><div><h4>O de urgência gentil (3 a 5 dias)</h4><p class="txt">"Oi [nome]! Só avisando que esse lançamento está saindo rápido. Não queria que você perdesse a oportunidade de garantir no seu primeiro pedido."</p></div></div>
+    <div class="msg"><span class="idx">5</span><div><h4>O direto e honesto (7 dias)</h4><p class="txt">"Oi [nome]! Sei que a correria do dia a dia toma conta. Só queria saber se ainda faz sentido conversarmos sobre montar seu pedido ou se prefere deixar pra outro momento. Sem pressão!"</p></div></div>
+    <div class="msg"><span class="idx">6</span><div><h4>O de curiosidade (7 dias)</h4><p class="txt">"Oi [nome]! Chegou uma novidade que acho que você vai gostar pro seu negócio. Posso te mostrar rapidinho?"</p></div></div>
+    <div class="msg"><span class="idx">7</span><div><h4>O de pergunta aberta (7 dias)</h4><p class="txt">"Oi [nome]! O que seria necessário pra você se sentir segura em fechar seu pedido? Quero entender se posso ajudar de alguma forma."</p></div></div>
+    <div class="msg"><span class="idx">8</span><div><h4>O de sazonalidade (qualquer momento)</h4><p class="txt">"Oi [nome]! Com o Dia das Mães (ou outra data comemorativa) chegando, separei as peças que mais vendem nessa época. Posso te mostrar?"</p></div></div>
+    <div class="msg"><span class="idx">9</span><div><h4>O de reengajamento com vídeo</h4><p class="txt">"Oi [nome]! Pensei em você quando vi esse vídeo da nossa fábrica [envia vídeo curto]. Mostra bem porque nossa garantia é tão forte."</p></div></div>
+    <div class="msg"><span class="idx">10</span><div><h4>O de encerramento (15 dias, último toque)</h4><p class="txt">"Oi [nome]! Não quero te incomodar, então esse será meu último contato por enquanto. Quando quiser começar ou fazer crescer seu negócio com a Vip, estarei por aqui. Foi um prazer falar com você! 💎"</p></div></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="block" id="s9">
+  <div class="sec-head"><span class="sec-num">9</span><h2>10 Ganchos para Anúncios</h2></div>
+  <p class="sec-kicker">Textos de abertura para Meta Ads e Instagram que atraem clientes qualificadas</p>
+  <div class="msg-list">
+    <div class="msg"><span class="idx">1</span><div><h4>Prova + Resultado</h4><p class="txt">"Milhares de revendedoras em todo o Brasil já compram direto da fábrica com a Vip Folheados. Conheça a nossa estrutura."</p></div></div>
+    <div class="msg"><span class="idx">2</span><div><h4>Dor + Solução</h4><p class="txt">"Cansada de investir e ficar com peça parada? Na Vip você tem suporte da equipe pra escolher as peças que realmente vendem."</p></div></div>
+    <div class="msg"><span class="idx">3</span><div><h4>Fabricante</h4><p class="txt">"Fábrica própria, com 45 anos de indústria e 16 anos de e-commerce. Não é qualquer fornecedor, é Vip Folheados."</p></div></div>
+    <div class="msg"><span class="idx">4</span><div><h4>Identidade do público</h4><p class="txt">"Pra quem está começando um negócio de revenda ou já compra em alto atacado. Semijoias com garantia de verdade."</p></div></div>
+    <div class="msg"><span class="idx">5</span><div><h4>Garantia em evidência</h4><p class="txt">"Garantia de 1 ano nos folheados e garantia eterna nas peças de prata. Isso só quem é fabricante consegue oferecer."</p></div></div>
+    <div class="msg"><span class="idx">6</span><div><h4>Urgência + Escassez</h4><p class="txt">"Lançamento novo disponível, peças exclusivas e em quantidade limitada. Quem chegar primeiro garante o modelo."</p></div></div>
+    <div class="msg"><span class="idx">7</span><div><h4>Provocação positiva</h4><p class="txt">"Ainda acha que precisa de muito dinheiro pra começar a revender semijoias? Pedido mínimo de R$ 600, parcelado em 6x sem juros."</p></div></div>
+    <div class="msg"><span class="idx">8</span><div><h4>Resultado rápido</h4><p class="txt">"Revendedoras que compraram nosso kit inicial já estão no segundo e no terceiro pedido. Quer ver o que elas escolheram?"</p></div></div>
+    <div class="msg"><span class="idx">9</span><div><h4>Diferencial de estrutura</h4><p class="txt">"Somos fabricante, com app próprio, mais de 10 mil produtos e envio rápido grátis. Estrutura de verdade pra você vender com confiança."</p></div></div>
+    <div class="msg"><span class="idx">10</span><div><h4>CTA com curiosidade</h4><p class="txt">"O kit que vai virar seu carro-chefe de vendas está na Vip Folheados. Pedido mínimo baixo e envio pra todo o Brasil."</p></div></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="block" id="s10">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Qualificação do Lead</h2></div>
+  <p class="sec-kicker">As perguntas certas para identificar o perfil antes de apresentar</p>
+  <p style="max-width:680px; opacity:.85;">Use <strong>3 a 4 dessas perguntas</strong> logo no início, antes de mandar o link do site ou sugerir peças. O objetivo é identificar se é Variação A, B ou C e personalizar tudo a partir daí.</p>
+
+  <div class="qual-grid">
+    <div class="qual"><span class="label">Momento do negócio</span><span class="q">"Você já revende semijoias ou está começando agora?"</span></div>
+    <div class="qual"><span class="label">Público</span><span class="q">"Qual o perfil do público que você atende ou pretende atender?"</span></div>
+    <div class="qual"><span class="label">Investimento</span><span class="q">"Você já tem uma ideia de quanto gostaria de investir no primeiro pedido?"</span></div>
+    <div class="qual"><span class="label">Canal preferido</span><span class="q">"Prefere ver as opções por aqui no WhatsApp ou já quer conhecer o site e o app?"</span></div>
+    <div class="qual"><span class="label">Experiência anterior</span><span class="q">"Já teve alguma experiência ruim com outro fornecedor de semijoias?"</span></div>
+    <div class="qual"><span class="label">Volume</span><span class="q">"Você compra pra revenda pontual, pra loja física, ou já trabalha com alto volume?"</span></div>
+    <div class="qual"><span class="label">Localização</span><span class="q">"De qual cidade você é? Assim já te explico o prazo de entrega pra sua região."</span></div>
+    <div class="qual"><span class="label">Urgência</span><span class="q">"Precisa das peças até uma data específica, como uma feira ou uma data comemorativa?"</span></div>
+    <div class="qual"><span class="label">Forma de pagamento</span><span class="q">"Prefere pagar à vista, parcelado, ou ainda está avaliando?"</span></div>
+    <div class="qual"><span class="label">Decisão</span><span class="q">"Você decide sozinha esse investimento ou tem mais alguém envolvido?"</span></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">🎯 Como usar as respostas</span>
+    Com base nas respostas, identifique o perfil, <strong>Iniciante · Já Revende · Alto Atacado</strong>, e ajuste o mix de fotos, o argumento e o kit sugerido pra cada uma.
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="block" id="s11">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Como Contornar as Objeções Mais Comuns</h2></div>
+  <p class="sec-kicker">Respostas prontas para as dúvidas que mais travam a venda</p>
+
+  <div class="obj-list">
+    <div class="obj"><div class="q">❌ "Está caro"</div><div class="a"><b>Resposta:</b> "Entendo! Lembrando que aqui você compra direto da fábrica, com garantia de 1 ano nos folheados e garantia eterna na prata. É um investimento que se paga rápido, porque a peça não perde o banho no primeiro mês de uso."</div></div>
+    <div class="obj"><div class="q">⚠️ "Tenho medo de ficar com peça parada"</div><div class="a"><b>Resposta:</b> "Essa é a preocupação mais comum de quem está começando! Por isso a gente ajuda a montar seu kit com os produtos campeões, que são a linha religiosa, as argolinhas cravejadas e a correntaria. São as peças que mais giram."</div></div>
+    <div class="obj"><div class="q">⚠️ "Vou pensar e te aviso"</div><div class="a"><b>Resposta:</b> "Claro! Só me conta, o que você precisa ver ou saber pra se sentir mais segura? Às vezes é uma dúvida simples sobre garantia ou envio que a gente resolve rápido."</div></div>
+    <div class="obj"><div class="q">🔵 "Não confio em comprar sem ver a peça de perto"</div><div class="a"><b>Resposta:</b> "Faz todo sentido! Por isso mandamos fotos e vídeos reais da fábrica e das peças, e você tem garantia de verdade em caso de qualquer problema. Milhares de revendedoras de todo o Brasil compram assim há anos."</div></div>
+    <div class="obj"><div class="q">🔵 "Não entendo esses termos técnicos"</div><div class="a"><b>Resposta:</b> "Sem problema! O que importa mesmo é que toda peça folheada tem garantia de 1 ano e toda peça de prata tem garantia eterna. Isso já te dá a segurança que você precisa, sem ter que entender o processo de fabricação."</div></div>
+    <div class="obj"><div class="q">🔵 "Já tenho um fornecedor"</div><div class="a"><b>Resposta:</b> "Que ótimo que você já revende! Vale a pena comparar, porque somos fabricante próprio, com preço de atacado, entrega rápida grátis e mais de 10 mil produtos. Muitas revendedoras usam a Vip como um segundo fornecedor pra diversificar o catálogo."</div></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="block" id="s12">
+  <div class="sec-head"><span class="sec-num">12</span><h2>CRM & Controle do Funil</h2></div>
+  <p class="sec-kicker">Como organizar os leads e não perder nenhuma oportunidade</p>
+
+  <div class="funnel">
+    <div class="stage"><span class="dot">🟡</span><h4>Novo Lead</h4><p>Chegou pelo site, Instagram ou indicação. Ainda não foi qualificado. Ação: responder rápido e iniciar a qualificação.</p></div>
+    <div class="stage"><span class="dot">🔵</span><h4>Em Qualificação</h4><p>Conversando, respondendo perguntas. Ação: identificar o perfil (A, B ou C) e enviar fotos e vídeos reais.</p></div>
+    <div class="stage"><span class="dot">🟠</span><h4>Proposta Enviada</h4><p>Já recebeu sugestão de kit ou de peças. Ação: aguardar resposta e fazer follow-up em 24h.</p></div>
+    <div class="stage"><span class="dot">🟢</span><h4>Fechado</h4><p>Pedido confirmado. Ação: processar, confirmar o envio e programar follow-up pós-venda em 7 dias.</p></div>
+    <div class="stage"><span class="dot">🔴</span><h4>Perdido / Pausado</h4><p>Não respondeu após 3 tentativas. Ação: último toque de encerramento. Manter na base para reativar em 30 dias.</p></div>
+    <div class="stage"><span class="dot">🔁</span><h4>Recorrente</h4><p>Já comprou. Ação: contato proativo com lançamentos e produtos campeões.</p></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">📋 Ferramentas recomendadas</span>
+    Chat Guru · Kommo · Pipedrive · Hubspot (gratuito)<br><br>
+    Mesmo começando com planilha: registre nome, contato, origem, perfil (A/B/C), cidade, estágio, data do último contato e próxima ação. Isso já muda tudo.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="brand">Vip Folheados</div>
+  Manual Comercial · Uso Interno · Agosto 2026<br>
+  Atualizado sempre que necessário · <a href="https://www.vipfolheados.com.br/" target="_blank" rel="noopener">vipfolheados.com.br</a>
+</footer>
+
+</body>
+</html>
